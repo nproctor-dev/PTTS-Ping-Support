@@ -2,32 +2,34 @@
 
 PTTS Ping is available for **Microsoft Windows** and supported **Linux distributions**. Choose your operating system below for the recommended installation method.
 
-- **Windows:** download and run the PTTS Ping installer from PTTS.
+- **Windows:** verify your download before running the PTTS Ping installer.
 - **Linux:** installation from the signed PTTS Linux repository is recommended on supported distributions. Direct `.deb` and `.rpm` downloads remain available as an alternative; their hashes are published in the signed aggregate `SHA256SUMS` manifest.
 
-**Simple install:** expand the section for your distribution, click GitHub's **Copy** control on the command block, paste into a terminal, and run. The commands configure the signed PTTS Linux repository and install PTTS Ping. After setup, updates arrive through your normal package manager; existing users do not need to repeat repository configuration.
+Read the [migration notice](RELEASE-1.5.0.md) before upgrading. Use existing repositories where configured. Only run setup commands on systems without a PTTS source. Direct packages can register the PTTS repository on supported distributions. Check existing disabled or customized entries yourself.
+
+**New installation:** expand the section for your distribution, click GitHub's **Copy** control on the command block, paste into a terminal, and run. The commands configure the signed PTTS Linux repository and install PTTS Ping. After setup, updates arrive through your normal package manager; existing users do not need to repeat repository configuration.
 
 <details>
 <summary><strong>Windows x64</strong></summary>
 
 **Recommended — Windows x64 ZIP**
 
-[**Download PTTS Ping 1.5.0 for Windows x64 (ZIP)**](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/windows/x64/ptts-ping-1.5.0-windows-x64.zip) · [SHA256SUMS](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/SHA256SUMS)
+[**Download PTTS Ping 1.5.0 for Windows x64 (ZIP)**](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/windows/x64/ptts-ping-1.5.0-windows-x64.zip) · [SHA-256 checksums](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/SHA256SUMS)
 
-1. Download the ZIP and extract it.
-2. Run `ptts-ping-1.5.0-windows-x64-setup.exe` from the extracted folder and follow setup.
+1. [Verify your download](#verify-your-download). If you chose the ZIP, extract it first.
+2. Run `ptts-ping-1.5.0-windows-x64-setup.exe` and follow setup.
 3. Launch **PTTS Ping** from the Start menu.
 
-The ZIP contains the installer and its `.sha256` checksum. The [standalone installer EXE](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/windows/x64/ptts-ping-1.5.0-windows-x64-setup.exe) remains available for PTTS Ping's built-in update link. Windows x64 support covers Windows 10 version 1809 or later and Windows 11.
+The ZIP contains the installer and its `.sha256` checksum. The [standalone installer EXE](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/windows/x64/ptts-ping-1.5.0-windows-x64-setup.exe) remains available for PTTS Ping's built-in update link. Windows x64 support covers Windows 10 version 1809 or later and Windows 11, plus Windows Server 2019, 2022 and 2025 with Desktop Experience.
 
-The current Windows installer is unsigned, so Windows may display a trust or security prompt before installation.
+The standalone EXE is identical to the installer contained in the ZIP. The PTTS signing key authenticates the published checksum inventory. The installer has no Windows Authenticode signature, so Windows may display an unknown publisher warning. If verification fails or your organization’s policy blocks installation, stop and contact support.
 
 </details>
 
 <details>
 <summary><strong>Ubuntu 24.04 Noble / Linux Mint 22.3 Zena</strong></summary>
 
-Linux Mint 22.3 Zena is based on Ubuntu 24.04 Noble and uses the **same Noble APT repository**. PTTS Ping 1.4.0-2 passed real-machine installation, ICMP, and reboot-persistence tests on Mint 22.3. Other Mint 22.x releases have not been separately qualified.
+On Linux Mint 22.3, installing the Ubuntu 24.04 Noble DEB automatically registers the signed PTTS Noble repository for future updates. Existing repository settings are preserved.
 
 **Recommended — PTTS Linux repository**
 
@@ -170,6 +172,12 @@ Debian and other unlisted Linux distributions have not been validated. Use only 
 
 </details>
 
+## Verify your download
+
+1. Check the [PTTS signing key](https://repo.pttsllc.com/keys/ptts-linux-repo.asc) against the [fingerprint below](#linux-repository-trust).
+2. Use an OpenPGP tool to verify the [detached signature](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/SHA256SUMS.asc) on [SHA256SUMS](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/SHA256SUMS) with that key.
+3. Calculate the SHA-256 of the downloaded file and compare it with the entry for its exact filename. On Windows use PowerShell’s `Get-FileHash`. On Linux use `sha256sum`. Stop if any check fails.
+
 ## Linux repository trust
 
 The following trust information applies to installation through the PTTS Linux repository.
@@ -180,9 +188,9 @@ Repository metadata is signed by **PTTS LLC Linux Software Signing**.
 C611 38A4 9D40 5036 D599 2E45 AEB9 E7DE 9F21 AE57
 ```
 
-**Current Linux packages · 1.5.0-4** PTTS Ping installs `/usr/lib/sysctl.d/50-ptts-ping.conf` to permit native unprivileged IPv4 ICMP on systems where restrictive `net.ipv4.ping_group_range` defaults would otherwise interfere. Administrator overrides take precedence. The signed PTTS APT/RPM repository is the recommended installation and upgrade method. All six RPM packages have individual PTTS package signatures, and repository metadata is signed separately.
+**Linux package revision 1.5.0-4 across all targets.** PTTS Ping installs `/usr/lib/sysctl.d/50-ptts-ping.conf` to permit native unprivileged IPv4 ICMP on systems where restrictive `net.ipv4.ping_group_range` defaults would otherwise interfere. Administrator overrides take precedence. The signed PTTS APT/RPM repository is the recommended installation and upgrade method. All six RPM packages have individual PTTS package signatures, and repository metadata is signed separately.
 
-Direct Linux 1.5.0 downloads use the signed aggregate [`SHA256SUMS`](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/SHA256SUMS) manifest and its [detached signature](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/SHA256SUMS.asc).
+Direct Windows and Linux 1.5.0 downloads use the signed aggregate [`SHA256SUMS`](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/SHA256SUMS) manifest and its [detached signature](https://repo.pttsllc.com/downloads/ptts-ping/1.5.0/SHA256SUMS.asc).
 
 ## Release resources
 
